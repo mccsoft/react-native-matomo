@@ -1,8 +1,11 @@
+#if SWIFT_PACKAGE
+import RNMatomoObjC
+#endif
 import MatomoTracker
 import Darwin
 
 @objc(ReactNativeMatomo)
-class ReactNativeMatomo: NSObject {
+public class ReactNativeMatomo: NSObject {
 
     /// Default instance ID for backward compatibility
     private static let DEFAULT_INSTANCE_ID = "default"
@@ -40,9 +43,9 @@ class ReactNativeMatomo: NSObject {
         if cachedQueue {
             let queue = UserDefaultsCachedQueue(UserDefaults.standard, siteId: cacheIdentifier, autoSave: true)
             let dispatcher = URLSessionDispatcher(baseURL: baseUrl!)
-            newTracker = MatomoTracker(siteId: siteId, queue: queue, dispatcher: dispatcher)
+            newTracker = MatomoTracker(siteID: siteId, queue: queue, dispatcher: dispatcher)
         } else {
-            newTracker = MatomoTracker(siteId: siteId, baseURL: baseUrl!)
+            newTracker = MatomoTracker(siteID: siteId, baseURL: baseUrl!)
         }
         
         ReactNativeMatomo.trackers[instanceId] = newTracker
@@ -71,7 +74,7 @@ class ReactNativeMatomo: NSObject {
             reject("not_initialized", "Matomo instance '\(instanceId)' not initialized", nil)
             return
         }
-        tracker.userId = userID
+        tracker.userID = userID
         resolve(nil)
     }
 
@@ -339,7 +342,7 @@ class ReactNativeMatomo: NSObject {
             reject("not_initialized", "Matomo instance '\(instanceId)' not initialized", nil)
             return
         }
-        resolve(tracker.userId)
+        resolve(tracker.userID)
     }
     
     @objc(startNewSession:withResolver:withRejecter:)

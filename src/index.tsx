@@ -2,7 +2,10 @@ import { NativeModules, Platform } from 'react-native';
 
 const LINKING_ERROR =
   `The package '@mccsoft/react-native-matomo' doesn't seem to be linked. Make sure: \n\n` +
-  Platform.select({ ios: "- You have run 'pod install'\n", default: '' }) +
+  Platform.select({
+    ios: "- You have run 'pod install' or 'npx react-native spm update' for your iOS setup\n",
+    default: '',
+  }) +
   '- You rebuilt the app after installing the package\n' +
   '- You are not using Expo Go\n';
 

@@ -33,16 +33,25 @@ Directly in package.json pointed to GitHub
 "@mccsoft/react-native-matomo": "https://github.com/mccsoft/react-native-matomo",
 ```
 
-#### :iphone:iOS (_Extra steps_)
+### iOS installation
 
-```bash
-cd ios/
-# Install pod dependencies
-pod install
+MatomoTracker 7.9.0 requires iOS 15 or tvOS 15. Use the higher minimum if your React Native version requires one. The iOS integration has been tested with React Native 0.88.2 and 0.89.1.
 
+#### CocoaPods
+
+Run `pod install` in the `ios` directory. By default, CocoaPods installs both the React Native module and MatomoTracker. If the lockfile still pins 7.8.0, run `pod update MatomoTracker` instead.
+
+To build the React Native module with CocoaPods and fetch MatomoTracker through Swift Package Manager, set this flag in the Podfile before `use_native_modules!` and run `pod install` again.
+
+```ruby
+$RNMatomoUseSwiftPM = true
 ```
 
-Since the official [`matomo-sdk-ios`](https://github.com/matomo-org/matomo-sdk-ios) library is written is Swift, you need to have Swift enabled in your iOS project. If you already have any `.swift` files, you are good to go. Otherwise create a new empty Swift source file in Xcode, and allow it to create the neccessary bridging header when prompted.
+This option requires React Native's `spm_dependency` helper. Do not add a separate MatomoTracker dependency to the app.
+
+#### React Native Swift Package Manager
+
+For apps already using React Native's SwiftPM integration, run `npx react-native spm update` from the app root after installing the npm package. React Native autolinks the module and resolves MatomoTracker. This path requires Xcode 16 or newer for the Swift 6 package manifest. The local React header paths are supplied by React Native's autolinker.
 
 ## Quick usage
 

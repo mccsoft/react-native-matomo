@@ -15,6 +15,7 @@
     "cpp",
     "jestSetup.js",
     "*.podspec",
+    "Package.swift",
     "!lib/typescript/example",
     "!ios/build",
     "!android/build",

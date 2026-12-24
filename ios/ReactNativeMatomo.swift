@@ -1,8 +1,11 @@
+#if SWIFT_PACKAGE
+import RNMatomoObjC
+#endif
 import MatomoTracker
 import Darwin
 
 @objc(ReactNativeMatomo)
-class ReactNativeMatomo: NSObject {
+public class ReactNativeMatomo: NSObject {
 
     /// Default instance ID for backward compatibility
     private static let DEFAULT_INSTANCE_ID = "default"
